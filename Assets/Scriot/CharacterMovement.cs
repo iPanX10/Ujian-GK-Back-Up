@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement; // [Tambahan] dibutuhkan SceneManager
+using UnityEngine.SceneManagement;
 
 public class CharacterMovement : MonoBehaviour
 {
@@ -10,19 +10,25 @@ public class CharacterMovement : MonoBehaviour
     public float moveSpeed = 5f;
     public float jumpForce = 5f;
     public float rotationSpeed = 10f; // Kecepatan rotasi karakter
+    public float knockbackForce = 1000f; // Kekuatan pantulan (sesuaikan jika Mass = 20)
     private bool isGrounded = true;
-    public Text scoreText;
-    private float score = 0f;
+    private float knockbackTimer = 0f; // Jeda kontrol saat terpental
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         animator = GetComponent<Animator>();
-        scoreText.text = "Score: " + score;
     }
 
     void FixedUpdate()
     {
+        // Jika sedang terpental, tahan kontrol gerak sementara agar efek pantulan terasa
+        if (knockbackTimer > 0f)
+        {
+            knockbackTimer -= Time.fixedDeltaTime;
+            return;
+        }
+
         // Ambil input
         float moveX = Input.GetAxisRaw("Horizontal"); // A/D
         float moveZ = Input.GetAxisRaw("Vertical"); // W/S
@@ -61,18 +67,12 @@ public class CharacterMovement : MonoBehaviour
         {
             rb.velocity = new Vector3(rb.velocity.x, 0f, rb.velocity.z);
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-            if (animator != null) animator.SetTrigger("jumpTrigger"); // [Tambahan] cek null
+            if (animator != null) animator.SetTrigger("jumpTrigger");
             isGrounded = false;
         }
 
         bool isMoving = moveX != 0 || moveZ != 0;
-        if (animator != null) animator.SetBool("isMoving", isMoving); // [Tambahan] cek null
-
-        // Kembali ke MainMenu setelah semua koin terkumpul (17 = jumlah koin di scene)
-        if (score == 17)
-        {
-            SceneManager.LoadScene("MainMenu");
-        }
+        if (animator != null) animator.SetBool("isMoving", isMoving);
     }
 
     void OnCollisionEnter(Collision collision)
@@ -81,13 +81,37 @@ public class CharacterMovement : MonoBehaviour
         {
             isGrounded = true;
         }
+        // Pantulan jika rintangan pakai Collider padat (Is Trigger mati)
+        else if (collision.gameObject.CompareTag("Rintangan"))
+        {
+            Terpental(collision.contacts[0].point);
+        }
     }
 
     private void OnTriggerEnter(Collider other)
-{
-    if (other.gameObject.CompareTag("Crown"))
     {
-        Destroy(other.gameObject);
+        if (other.gameObject.CompareTag("Crown"))
+        {
+            Destroy(other.gameObject);
+            SceneManager.LoadScene("MainMenu");
+        }
+        // Pantulan jika rintangan pakai Is Trigger aktif (seperti bilah baling-baling)
+        else if (other.gameObject.CompareTag("Rintangan"))
+        {
+            Terpental(other.ClosestPoint(transform.position));
+        }
     }
-}
+
+    void Terpental(Vector3 titikBenturan)
+    {
+        // Arah dorongan menjauh dari titik bilah yang menyentuh karakter
+        Vector3 arahPantul = (transform.position - titikBenturan).normalized;
+        arahPantul.y = 0.4f; // Sedikit ke atas supaya tidak tersangkut lantai
+
+        rb.velocity = Vector3.zero;
+        rb.AddForce(arahPantul.normalized * knockbackForce, ForceMode.Impulse);
+
+        knockbackTimer = 0.25f; // Tahan tombol gerak selama 0.25 detik
+        isGrounded = false;
+    }
 }
