@@ -1,59 +1,64 @@
-
-<div align="center">
+ <div align="center">
 
 # 👑 STUMBEL GUYSI
 
-### 3D Obstacle Course Game — Built with Unity
+### THE ULTIMATE 3D OBSTACLE COURSE
+
+**Survive the obstacles. Reach the finish. Claim the crown.**
 
 <p>
-  A fun and challenging 3D obstacle course game inspired by
-  <strong>Stumble Guys</strong> and <strong>Fall Guys</strong>.
-  <br>
-  Dodge obstacles, survive the arena, and claim the crown!
+  <img src="Images/cover.png" alt="Stumbel Guysi Game Cover" width="100%">
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Unity-2022.3.62f3-black?logo=unity" alt="Unity">
-  <img src="https://img.shields.io/badge/Language-C%23-239120?logo=csharp&logoColor=white" alt="C#">
-  <img src="https://img.shields.io/badge/Platform-PC-blue?logo=windows" alt="Platform">
-  <img src="https://img.shields.io/badge/Project-Computer%20Graphics-orange" alt="Project">
+  <img src="https://img.shields.io/badge/Unity-2022.3.62f3-black?style=for-the-badge&logo=unity" alt="Unity">
+  <img src="https://img.shields.io/badge/C%23-Programming-239120?style=for-the-badge&logo=csharp&logoColor=white" alt="C Sharp">
+  <img src="https://img.shields.io/badge/Platform-PC-2563EB?style=for-the-badge&logo=windows" alt="Platform">
+  <img src="https://img.shields.io/badge/Genre-Obstacle%20Course-orange?style=for-the-badge" alt="Genre">
+</p>
+
+<p>
+  <b>Computer Graphics — Practical Examination</b><br>
+  Informatics • Universitas Gunadarma
 </p>
 
 </div>
 
 ---
 
-## 🎮 About The Game
+## 🎮 ABOUT THE GAME
 
-**Stumbel Guysi 👑** adalah game 3D bergenre obstacle course yang dikembangkan menggunakan Unity untuk memenuhi ujian praktikum mata kuliah Grafik Komputer.
+**Stumbel Guysi 👑** adalah game 3D bergenre *obstacle course* yang dikembangkan menggunakan **Unity 2022.3.62f3** untuk memenuhi ujian praktikum mata kuliah Grafik Komputer.
 
-Pemain mengendalikan karakter untuk melewati arena yang dipenuhi berbagai rintangan dinamis, seperti baling-baling dan objek berputar. Pemain harus menghindari setiap rintangan, menjaga keseimbangan, dan mencapai garis akhir untuk mengambil mahkota sebagai simbol kemenangan.
+Terinspirasi dari *Stumble Guys* dan *Fall Guys*, game ini mengajak pemain untuk melewati arena penuh rintangan dinamis, menghindari objek berputar, dan mencapai garis akhir untuk mendapatkan mahkota sebagai simbol kemenangan.
 
-Jika karakter terkena rintangan, karakter akan terpental. Jika jatuh dari arena, karakter akan otomatis kembali ke titik awal.
+Setiap rintangan memiliki tantangan tersendiri. Pemain harus mengatur pergerakan, menentukan waktu lompatan, dan menjaga karakter agar tidak terjatuh dari arena.
 
-**Your mission is simple: Survive the obstacles and claim the crown!**
+> **YOUR MISSION**
+>
+> Survive every obstacle, overcome the challenge, and claim the crown!
 
 ---
 
-## ✨ Features
+## ✨ GAME FEATURES
 
 | Feature | Description |
-|---|---|
-| 🕹️ Character Movement | Kontrol karakter menggunakan WASD dengan arah gerakan mengikuti kamera |
-| 🦘 Responsive Jump | Sistem lompatan menggunakan Jump Buffer dan Coyote Time |
-| ⚙️ Dynamic Obstacles | Rintangan berputar yang dapat memberikan efek knockback |
-| 🔄 Automatic Respawn | Karakter kembali ke garis start ketika jatuh dari arena |
-| 🎥 Orbit Camera | Kamera mengikuti karakter dan dapat diputar menggunakan mouse |
-| 🏃 Character Animation | Animasi Idle, Run, dan Jump menggunakan Animator |
-| 🗺️ Multiple Scenes | Main Menu dan GamePlay menggunakan SceneManager |
-| 👑 Victory System | Mengambil mahkota di garis akhir akan mengembalikan pemain ke Main Menu |
+|:---|:---|
+| 🕹️ **Character Movement** | Kontrol karakter menggunakan WASD dengan arah gerakan mengikuti kamera. |
+| 🦘 **Responsive Jump** | Sistem lompatan menggunakan Jump Buffer dan Coyote Time. |
+| ⚙️ **Dynamic Obstacles** | Rintangan berputar yang memberikan efek knockback ketika terkena karakter. |
+| 🔄 **Automatic Respawn** | Karakter otomatis kembali ke titik awal ketika jatuh dari arena. |
+| 🎥 **Orbit Camera** | Kamera mengikuti karakter dan dapat diputar menggunakan mouse. |
+| 🏃 **Character Animation** | Animasi Idle, Run, dan Jump menggunakan Unity Animator. |
+| 🗺️ **Multiple Scenes** | Memiliki Main Menu dan GamePlay yang dikelola menggunakan SceneManager. |
+| 👑 **Victory System** | Mengambil mahkota di garis akhir akan mengembalikan pemain ke Main Menu. |
 
 ---
 
-## 🎯 Game Controls
+## 🎯 GAME CONTROLS
 
 | Input | Action |
-|:---:|---|
+|:---:|:---|
 | `W` | Bergerak maju |
 | `A` | Bergerak ke kiri |
 | `S` | Bergerak mundur |
@@ -63,24 +68,27 @@ Jika karakter terkena rintangan, karakter akan terpental. Jika jatuh dari arena,
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ TECHNOLOGY STACK
 
-| Technology | Usage |
-|---|---|
-| Unity 2022.3.62f3 | Game Engine |
-| C# | Gameplay Programming |
-| Rigidbody | Physics & Character Movement |
-| Collider | Collision Detection |
-| Animator | Character Animation |
-| SceneManager | Scene Management |
-| Blender | 3D Modeling Arena & Obstacles |
-| Mixamo | Character Animation Assets |
-| Git | Version Control |
-| Git LFS | Large File Management |
+<div align="center">
+
+| Technology | Purpose |
+|:---|:---|
+| **Unity 2022.3.62f3** | Game Engine |
+| **C#** | Gameplay Programming |
+| **Rigidbody** | Physics & Character Movement |
+| **Collider** | Collision Detection |
+| **Animator** | Character Animation |
+| **SceneManager** | Scene Management |
+| **Blender** | 3D Modeling Arena & Obstacles |
+| **Mixamo** | Character Animation Assets |
+| **Git & Git LFS** | Version Control & Large File Management |
+
+</div>
 
 ---
 
-## 📂 Project Structure
+## 📂 PROJECT STRUCTURE
 
 ```text
 GK_PRATIKUM/
@@ -88,13 +96,13 @@ GK_PRATIKUM/
 ├── Assets/
 │   │
 │   ├── Arena/
-│   │   └── Model arena dari Blender dan mahkota
+│   │   └── Arena model, Blender assets, and crown
 │   │
 │   ├── Model/
-│   │   └── Karakter, animasi, dan Animator Controller
+│   │   └── Character, animations, and Animator Controller
 │   │
 │   ├── Prefabs/
-│   │   └── Prefab rintangan dan objek gameplay
+│   │   └── Obstacle and gameplay prefabs
 │   │
 │   ├── Scenes/
 │   │   ├── MainMenu.unity
@@ -104,7 +112,10 @@ GK_PRATIKUM/
 │   │   └── Gameplay scripts
 │   │
 │   └── Ui/
-│       └── Aset tampilan menu
+│       └── User interface assets
+│
+├── Images/
+│   └── cover.png
 │
 ├── Packages/
 ├── ProjectSettings/
@@ -114,35 +125,35 @@ GK_PRATIKUM/
 
 ---
 
-## 💻 Main Scripts
+## 💻 MAIN SCRIPTS
 
-Berikut adalah script utama yang digunakan dalam gameplay:
+Berikut merupakan script utama yang digunakan untuk mengatur mekanisme permainan:
 
 | Script | Description |
-|---|---|
-| `CharacterMovement.cs` | Mengatur pergerakan karakter, lompatan, knockback, deteksi lantai, dan respawn |
-| `CameraMovement.cs` | Mengatur kamera orbit yang mengikuti karakter dan dapat dikontrol dengan mouse |
-| `RotasiHalangan.cs` | Mengatur rotasi rintangan menggunakan Rigidbody Kinematic |
-| `RotasiBaling.cs` | Mengatur rotasi objek baling-baling menggunakan Rigidbody Kinematic |
-| `MainMenu.cs` | Mengatur tombol Start Game dan Quit Game |
+|:---|:---|
+| `CharacterMovement.cs` | Mengatur pergerakan karakter, lompatan, knockback, deteksi lantai, dan respawn. |
+| `CameraMovement.cs` | Mengatur kamera orbit yang mengikuti karakter dan dapat dikontrol dengan mouse. |
+| `RotasiHalangan.cs` | Mengatur rotasi rintangan menggunakan Rigidbody Kinematic. |
+| `RotasiBaling.cs` | Mengatur rotasi objek baling-baling menggunakan Rigidbody Kinematic. |
+| `MainMenu.cs` | Mengatur tombol Start Game dan Quit Game. |
 
 ---
 
-## 🎬 Animation System
+## 🎬 ANIMATION SYSTEM
 
-Game ini menggunakan Unity Animator untuk mengatur transisi animasi karakter.
+Game ini menggunakan **Unity Animator Controller** untuk mengatur transisi animasi karakter berdasarkan kondisi gameplay.
 
 | Animation | Description |
-|---|---|
-| Idle | Animasi ketika karakter tidak bergerak |
-| Slow Run | Animasi ketika karakter berlari |
-| Jump | Animasi ketika karakter melompat |
+|:---|:---|
+| **Idle** | Animasi ketika karakter tidak bergerak. |
+| **Slow Run** | Animasi ketika karakter sedang berlari. |
+| **Jump** | Animasi ketika karakter melompat. |
 
 Animation assets diperoleh dari **Mixamo** dan diintegrasikan ke dalam Unity Animator Controller.
 
 ---
 
-## 🚀 Installation & Setup
+## 🚀 INSTALLATION & SETUP
 
 ### Requirements
 
@@ -150,37 +161,33 @@ Animation assets diperoleh dari **Mixamo** dan diintegrasikan ke dalam Unity Ani
 - Unity Editor `2022.3.62f3`
 - Git
 - Git LFS
-- Blender (opsional, untuk mengedit model `.blend`)
+- Blender *(opsional, untuk mengedit model `.blend`)*
 
 ### 1. Install Git LFS
 
-Download dan install Git LFS melalui:
+Download dan install Git LFS:
 
 https://git-lfs.com/
 
-Setelah instalasi, jalankan perintah:
+Setelah instalasi, jalankan:
 
 ```bash
 git lfs install
 ```
 
-**Important:** Git LFS diperlukan untuk mengunduh model 3D dan gambar yang disimpan sebagai file besar.
+Git LFS digunakan untuk mengelola file berukuran besar, seperti model 3D dan aset project.
 
 ### 2. Clone Repository
 
 Tersedia dua repository untuk mendapatkan source code **Stumbel Guysi 👑**.
 
-**Main Repository — GK_PRATIKUM**
-
-[https://github.com/KemalRY76/GK_PRATIKUM](https://github.com/KemalRY76/GK_PRATIKUM)
+**Main Repository**
 
 ```bash
 git clone https://github.com/KemalRY76/GK_PRATIKUM.git
 ```
 
-**Backup Repository — Ujian-GK-Back-Up**
-
-[https://github.com/iPanX10/Ujian-GK-Back-Up](https://github.com/iPanX10/Ujian-GK-Back-Up)
+**Backup Repository**
 
 ```bash
 git clone https://github.com/iPanX10/Ujian-GK-Back-Up.git
@@ -191,32 +198,32 @@ git clone https://github.com/iPanX10/Ujian-GK-Back-Up.git
 1. Buka Unity Hub.
 2. Pilih **Add → Add project from disk**.
 3. Pilih folder hasil clone repository.
-4. Buka menggunakan Unity `2022.3.62f3`.
-5. Tunggu Unity menyelesaikan proses import assets.
+4. Buka project menggunakan Unity `2022.3.62f3`.
+5. Tunggu hingga Unity menyelesaikan proses import assets.
 
 ### 4. Run The Game
 
 1. Buka folder `Assets/Scenes/`.
 2. Pilih scene `MainMenu.unity`.
 3. Tekan tombol **Play** di Unity Editor.
-4. Klik Start Game untuk memulai permainan.
+4. Klik **Start Game** untuk memulai permainan.
 
 ---
 
-## ⚙️ Inspector Configuration
+## ⚙️ INSPECTOR CONFIGURATION
 
-Beberapa parameter dapat disesuaikan melalui komponen **Character Movement** pada karakter (`Idle`).
+Beberapa parameter gameplay dapat disesuaikan melalui komponen **Character Movement** pada karakter (`Idle`).
 
 | Parameter | Description |
-|---|---|
-| `Start Point` | Referensi objek StartPoint sebagai lokasi respawn |
-| `Fall Limit Y` | Batas ketinggian karakter sebelum melakukan respawn |
-| `Jump Force` | Kekuatan lompatan karakter |
-| `Move Speed` | Kecepatan pergerakan karakter |
-| `Knockback Force` | Kekuatan dorongan ketika terkena rintangan |
-| `Coyote Time` | Waktu toleransi untuk melakukan lompatan setelah meninggalkan lantai |
-| `Jump Buffer Time` | Waktu input lompat disimpan sebelum karakter menyentuh lantai |
-| `Fall Multiplier` | Pengaturan percepatan karakter saat jatuh |
+|:---|:---|
+| `Start Point` | Referensi objek StartPoint sebagai lokasi respawn. |
+| `Fall Limit Y` | Batas ketinggian karakter sebelum melakukan respawn. |
+| `Jump Force` | Kekuatan lompatan karakter. |
+| `Move Speed` | Kecepatan pergerakan karakter. |
+| `Knockback Force` | Kekuatan dorongan ketika terkena rintangan. |
+| `Coyote Time` | Waktu toleransi untuk melakukan lompatan setelah meninggalkan lantai. |
+| `Jump Buffer Time` | Waktu input lompat disimpan sebelum karakter menyentuh lantai. |
+| `Fall Multiplier` | Pengaturan percepatan karakter saat jatuh. |
 
 ### Required Tags
 
@@ -228,23 +235,23 @@ Pastikan tag berikut tersedia dan digunakan sesuai kebutuhan pada objek di Unity
 
 ---
 
-## ⚠️ Troubleshooting
+## ⚠️ TROUBLESHOOTING
 
 ### Blender could not convert the .blend file to FBX file
 
-Jika Unity menampilkan error tersebut, export model arena dari Blender ke format FBX, kemudian letakkan file hasil export di folder:
+Jika Unity menampilkan error tersebut, export model arena dari Blender ke format FBX, kemudian letakkan file hasil export di:
 
 ```text
 Assets/Arena/
 ```
 
-Dengan demikian, Unity tidak perlu menjalankan Blender untuk mengimpor model tersebut.
+Dengan demikian, Unity tidak perlu menjalankan Blender secara langsung untuk mengimpor model tersebut.
 
 ### Git LFS Files Are Not Downloaded
 
 Pastikan Git LFS sudah terinstall sebelum melakukan clone.
 
-Jalankan:
+Jalankan perintah berikut:
 
 ```bash
 git lfs install
@@ -253,15 +260,15 @@ git lfs pull
 
 ---
 
-## 👨‍💻 Developer
+## 👨‍💻 DEVELOPMENT TEAM
 
 <div align="center">
 
-### Audhril Dwi Van Dharma Pranata
+### KEMALRY76 & iPANX10
 
-**Informatika — Universitas Gunadarma**
+**Informatics — Universitas Gunadarma**
 
-Class: `2IA13`
+`3IA13`
 
 Computer Graphics Practical Examination
 
@@ -273,10 +280,12 @@ Computer Graphics Practical Examination
 
 # 👑 STUMBEL GUYSI
 
-**Built with Unity • Powered by C# • Designed to Challenge**
+### BUILT WITH UNITY • POWERED BY C# • DESIGNED TO CHALLENGE
 
-*Survive the obstacles. Reach the finish. Claim the crown!*
+*Survive the obstacles. Reach the finish. Claim the crown.*
 
-⭐ Thank you for visiting this repository!
+<p>
+  <b>⭐ Thank you for visiting this repository!</b>
+</p>
 
 </div>
