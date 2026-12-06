@@ -122,6 +122,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &1137411
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1137412}
+  m_Layer: 0
+  m_Name: StartPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1137412
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137411}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.009999886, y: 0.8, z: -1.8488698}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &75422023
 GameObject:
   m_ObjectHideFlags: 0
@@ -635,7 +666,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a04965b77309d048a4c8dbb171c883a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.58
+      value: 0.46
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 2a04965b77309d048a4c8dbb171c883a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -722,6 +753,12 @@ MonoBehaviour:
   jumpForce: 120
   rotationSpeed: 10
   knockbackForce: 200
+  coyoteTime: 0.12
+  jumpBufferTime: 0.12
+  fallMultiplier: 1.5
+  groundCheckDistance: 0.15
+  startPoint: {fileID: 1137412}
+  fallLimitY: -10
 --- !u!54 &856753297
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -746,7 +783,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!65 &856753298
@@ -768,8 +805,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 4.0746503, y: 6.529079, z: 3.0598059}
-  m_Center: {x: 0.16674241, y: 3.281543, z: 0.16838422}
+  m_Size: {x: 3.326564, y: 6.1736565, z: 2.4622202}
+  m_Center: {x: 0.070990466, y: 3.103832, z: -0.13040915}
 --- !u!4 &856753300 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2a04965b77309d048a4c8dbb171c883a, type: 3}
@@ -1426,3 +1463,4 @@ SceneRoots:
   - {fileID: 107996127}
   - {fileID: 1125265879}
   - {fileID: 424332896}
+  - {fileID: 1137412}
