@@ -257,7 +257,7 @@ git lfs pull
 
 <div align="center">
 
-### Audhril Dwi Van Dharma Pranata
+### KemalRY76 & iPanX10
 
 **Informatika — Universitas Gunadarma**
 
