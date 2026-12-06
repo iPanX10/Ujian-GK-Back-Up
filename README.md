@@ -261,7 +261,7 @@ git lfs pull
 
 **Informatika — Universitas Gunadarma**
 
-Class: `2IA13`
+Class: `3IA13`
 
 Computer Graphics Practical Examination
 
