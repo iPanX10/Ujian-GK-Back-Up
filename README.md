@@ -1,4 +1,4 @@
- <div align="center">
+<div align="center">
 
 # 👑 STUMBEL GUYSI
 
@@ -38,6 +38,16 @@ Setiap rintangan memiliki tantangan tersendiri. Pemain harus mengatur pergerakan
 >
 > Survive every obstacle, overcome the challenge, and claim the crown!
 
+### 🗺️ Game Maps
+
+| Map | Scene | Tantangan |
+|:---:|:---|:---|
+| 1 | `GamePlay` | Baling-baling dan halangan berputar. |
+| 2 | `GamePlay2` | Rintangan geser, trampolin, puteran yang membawa karakter, dan rintangan yang mengelilinginya. |
+| 3 | `GamePlay 3` | Baling-baling dengan arah dan kecepatan berbeda, rintangan geser, dan blok pemantul. |
+
+Ambil mahkota di akhir setiap map untuk lanjut: **Map 1 → Map 2 → Map 3 → Main Menu**.
+
 ---
 
 ## ✨ GAME FEATURES
@@ -46,12 +56,14 @@ Setiap rintangan memiliki tantangan tersendiri. Pemain harus mengatur pergerakan
 |:---|:---|
 | 🕹️ **Character Movement** | Kontrol karakter menggunakan WASD dengan arah gerakan mengikuti kamera. |
 | 🦘 **Responsive Jump** | Sistem lompatan menggunakan Jump Buffer dan Coyote Time. |
-| ⚙️ **Dynamic Obstacles** | Rintangan berputar yang memberikan efek knockback ketika terkena karakter. |
+| ⚙️ **Dynamic Obstacles** | Rintangan berputar dan bergeser yang memberikan efek knockback ketika terkena karakter. |
+| 🌀 **Spinning Platform** | Puteran membawa karakter searah putarannya, sehingga pemain harus berjalan melawan arus. |
+| 🤸 **Trampoline** | Memantulkan karakter ke atas ketika diinjak. |
 | 🔄 **Automatic Respawn** | Karakter otomatis kembali ke titik awal ketika jatuh dari arena. |
 | 🎥 **Orbit Camera** | Kamera mengikuti karakter dan dapat diputar menggunakan mouse. |
 | 🏃 **Character Animation** | Animasi Idle, Run, dan Jump menggunakan Unity Animator. |
-| 🗺️ **Multiple Scenes** | Memiliki Main Menu dan GamePlay yang dikelola menggunakan SceneManager. |
-| 👑 **Victory System** | Mengambil mahkota di garis akhir akan mengembalikan pemain ke Main Menu. |
+| 🗺️ **Multiple Scenes** | Main Menu dan tiga map gameplay yang dikelola menggunakan SceneManager. |
+| 👑 **Victory System** | Mengambil mahkota membawa pemain ke map berikutnya, lalu kembali ke Main Menu setelah Map 3. |
 
 ---
 
@@ -98,6 +110,9 @@ GK_PRATIKUM/
 │   ├── Arena/
 │   │   └── Arena model, Blender assets, and crown
 │   │
+│   ├── Material/
+│   │   └── Materials and skybox
+│   │
 │   ├── Model/
 │   │   └── Character, animations, and Animator Controller
 │   │
@@ -106,7 +121,9 @@ GK_PRATIKUM/
 │   │
 │   ├── Scenes/
 │   │   ├── MainMenu.unity
-│   │   └── GamePlay.unity
+│   │   ├── GamePlay.unity
+│   │   ├── GamePlay2.unity
+│   │   └── GamePlay 3.unity
 │   │
 │   ├── Script/
 │   │   └── Gameplay scripts
@@ -136,6 +153,12 @@ Berikut merupakan script utama yang digunakan untuk mengatur mekanisme permainan
 | `RotasiHalangan.cs` | Mengatur rotasi rintangan menggunakan Rigidbody Kinematic. |
 | `RotasiBaling.cs` | Mengatur rotasi objek baling-baling menggunakan Rigidbody Kinematic. |
 | `MainMenu.cs` | Mengatur tombol Start Game dan Quit Game. |
+| `PiringanPutar.cs` | Memutar setiap cincin puteran dan menghitung arus yang membawa karakter. |
+| `RintanganPutar.cs` | Menggerakkan rintangan mengelilingi puteran di Map 2. |
+| `RintanganGeser.cs` | Menggeser rintangan kiri kanan di Map 2. |
+| `RintanganMap3.cs` | Mengatur baling-baling, rintangan geser, dan blok pemantul di Map 3. |
+| `Trampolin.cs` | Memasang bidang pantul pada semua objek trampolin. |
+| `BidangPantul.cs` | Memantulkan karakter ke atas saat menginjak trampolin. |
 
 ---
 
@@ -264,7 +287,7 @@ git lfs pull
 
 <div align="center">
 
-### KEMALRY76 & iPANX10
+### KemalRY76 & iPanX10
 
 **Informatics — Universitas Gunadarma**
 
