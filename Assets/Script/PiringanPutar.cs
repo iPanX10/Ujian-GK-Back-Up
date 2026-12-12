@@ -33,6 +33,18 @@ public class PiringanPutar : MonoBehaviour
         }
     }
 
+    // Seberapa cepat titik di atas sebuah cincin terbawa putaran (dipakai karakter)
+    public Vector3 KecepatanDiTitik(Rigidbody cincin, Vector3 titik)
+    {
+        int i = System.Array.IndexOf(badan, cincin);
+        if (i < 0) return Vector3.zero;
+
+        float arah = (selangSeling && i % 2 == 1) ? -1f : 1f;
+        Quaternion putar = Quaternion.AngleAxis(arah * kecepatanPutar * Time.fixedDeltaTime, arahPutar.normalized);
+        Vector3 dari = titik - pusat[i];
+        return (putar * dari - dari) / Time.fixedDeltaTime;
+    }
+
     void FixedUpdate()
     {
         for (int i = 0; i < badan.Length; i++)

@@ -32,6 +32,7 @@ public class CharacterMovement : MonoBehaviour
     private Vector3 spawnPosition;
     private Quaternion spawnRotation;
     private readonly RaycastHit[] groundHits = new RaycastHit[8];
+    private Collider pijakan;             // collider yang sedang diinjak
 
     void Start()
     {
@@ -108,6 +109,18 @@ public class CharacterMovement : MonoBehaviour
             rb.velocity.y, // Pertahankan kecepatan vertikal (gravitasi/lompat)
             moveDirection.z * moveSpeed
         );
+
+        // Kalau berdiri di puteran, ikut terbawa arusnya
+        if (isGrounded && pijakan != null)
+        {
+            PiringanPutar piringan = pijakan.GetComponentInParent<PiringanPutar>();
+            if (piringan != null)
+            {
+                Vector3 arus = piringan.KecepatanDiTitik(pijakan.attachedRigidbody, rb.position);
+                targetVelocity.x += arus.x;
+                targetVelocity.z += arus.z;
+            }
+        }
         rb.velocity = targetVelocity;
 
         // Rotasi karakter menghadap arah gerak (hanya jika bergerak)
@@ -156,7 +169,10 @@ public class CharacterMovement : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             if (groundHits[i].collider.attachedRigidbody != rb)
+            {
+                pijakan = groundHits[i].collider;
                 return true;
+            }
         }
         return false;
     }
