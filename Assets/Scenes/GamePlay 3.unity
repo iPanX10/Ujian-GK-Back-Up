@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 142911c7f09c6814ea401a8c0ae428de, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -490,6 +490,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3bcf9e0934442c84d9234a8845e9f552, type: 3}
+--- !u!1 &1310418458 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 40be6ae047d037e478ede82c94a3f62d, type: 3}
+  m_PrefabInstance: {fileID: 1696104546}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1345298091
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -604,6 +609,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6299750958335550340, guid: 40be6ae047d037e478ede82c94a3f62d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.56
+      objectReference: {fileID: 0}
+    - target: {fileID: -6299750958335550340, guid: 40be6ae047d037e478ede82c94a3f62d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -49.8
+      objectReference: {fileID: 0}
     - target: {fileID: -3542852092398272455, guid: 40be6ae047d037e478ede82c94a3f62d, type: 3}
       propertyPath: m_LocalPosition.z
       value: -14.01
@@ -648,13 +661,33 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 40be6ae047d037e478ede82c94a3f62d, type: 3}
       insertIndex: 14
       addedObject: {fileID: 601604883}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 40be6ae047d037e478ede82c94a3f62d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2091477024}
   m_SourcePrefab: {fileID: 100100000, guid: 40be6ae047d037e478ede82c94a3f62d, type: 3}
 --- !u!4 &2091477023 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 40be6ae047d037e478ede82c94a3f62d, type: 3}
   m_PrefabInstance: {fileID: 1696104546}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2091477024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1310418458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7325bcdf4b24e83469dc192b7fc13ed9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  kecepatanBaling: 80
+  kecepatanBaling001: -130
+  kecepatanGeser: 4
+  jarakTengah: 3
+  tukarSumbu: 0
 --- !u!1001 &2117661474
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -205,8 +205,11 @@ public class CharacterMovement : MonoBehaviour
         if (other.gameObject.CompareTag("Crown"))
         {
             Destroy(other.gameObject);
-            // Mahkota Map 1 lanjut ke Map 2, mahkota Map 2 kembali ke menu
-            string sceneBerikutnya = SceneManager.GetActiveScene().name == "GamePlay" ? "GamePlay2" : "MainMenu";
+            // Map 1 -> Map 2 -> Map 3 -> kembali ke menu
+            string sceneSekarang = SceneManager.GetActiveScene().name;
+            string sceneBerikutnya = "MainMenu";
+            if (sceneSekarang == "GamePlay") sceneBerikutnya = "GamePlay2";
+            else if (sceneSekarang == "GamePlay2") sceneBerikutnya = "GamePlay 3";
             SceneManager.LoadScene(sceneBerikutnya);
         }
         // Pantulan jika rintangan pakai Is Trigger aktif (seperti bilah baling-baling)
