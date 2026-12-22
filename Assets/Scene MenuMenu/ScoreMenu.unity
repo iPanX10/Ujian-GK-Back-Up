@@ -655,8 +655,8 @@ MonoBehaviour:
   tombolRetry: {fileID: 61765149}
   objekScore: {fileID: 637099307}
   sceneMenuLevel: LevelMenu
-  sceneMenuLevelChar2: LevelMenuChar2
   sceneMainMenu: MainMenu
+  jarakTeksTerbaik: -90
 --- !u!1 &538367910
 GameObject:
   m_ObjectHideFlags: 0
@@ -776,7 +776,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.07141948, g: 1, b: 0, a: 1}
+  m_Color: {r: 0.423614, g: 0.4339623, b: 0.28248486, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

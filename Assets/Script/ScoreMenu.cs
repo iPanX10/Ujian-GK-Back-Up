@@ -105,7 +105,7 @@ public class ScoreMenu : MonoBehaviour
             baris++;
         }
 
-        TambahBaris("Jatuh: " + TimeScore.jumlahJatuh + " kali", baris);
+        TambahBaris("<color=red>Jatuh: " + TimeScore.jumlahJatuh + " kali</color>", baris);
     }
 
     // Menyalin teks skor (supaya gayanya sama), lalu mengganti isi dan posisinya
