@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-public class CharacterMovement : MonoBehaviour
+public class CharacterMovementChar2 : MonoBehaviour
 {
     Rigidbody rb;
     Collider col;
@@ -205,12 +205,23 @@ public class CharacterMovement : MonoBehaviour
         if (other.gameObject.CompareTag("Crown"))
         {
             Destroy(other.gameObject);
-            // Map 1 -> Map 2 -> Map 3 -> kembali ke menu
+
+            // Catat map yang baru selesai (dipakai tombol Retry dan NEXT di ScoreMenu)
             string sceneSekarang = SceneManager.GetActiveScene().name;
-            string sceneBerikutnya = "MainMenu";
-            if (sceneSekarang == "GamePlay") sceneBerikutnya = "GamePlay2";
-            else if (sceneSekarang == "GamePlay2") sceneBerikutnya = "GamePlay 3";
-            SceneManager.LoadScene(sceneBerikutnya);
+            TimeScore.levelSelesai = sceneSekarang;
+
+            // Simpan waktu map ini
+            TimeScore ts = FindObjectOfType<TimeScore>();
+            if (ts != null) ts.Selesai();
+            else TimeScore.waktuAkhir = 0;   // map ini belum punya timer
+
+            // Setiap map punya scene skor sendiri
+            string sceneSkor = "ScoreMenu";   // map 1
+            if (sceneSekarang == "GamePlay2" || sceneSekarang == "GamePlay 2 Char2")
+                sceneSkor = "ScoreMenu 2";    // map 2
+            else if (sceneSekarang == "GamePlay 3" || sceneSekarang == "GamePlay 3 Char2")
+                sceneSkor = "ScoreMenu 3";    // map 3
+            SceneManager.LoadScene(sceneSkor);
         }
         // Pantulan jika rintangan pakai Is Trigger aktif (seperti bilah baling-baling)
         else if (other.gameObject.CompareTag("Rintangan"))

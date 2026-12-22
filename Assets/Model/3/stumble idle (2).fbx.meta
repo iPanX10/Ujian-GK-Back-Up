@@ -1,0 +1,263 @@
+fileFormatVersion: 2
+guid: a33d05034665605449e9907011c346c9
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Armature|Armature|idle
+      takeName: Armature|Armature|idle
+      internalID: -4850329441424896278
+      firstFrame: 0
+      lastFrame: 40
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton:
+    - name: stumble idle (2)(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Armature
+      parentName: stumble idle (2)(Clone)
+      position: {x: 0.087617345, y: 1.5238851, z: -2.842171e-16}
+      rotation: {x: -0.7071069, y: 0, z: -0, w: 0.7071067}
+      scale: {x: 52.47382, y: 52.47382, z: 52.47382}
+    - name: Bone
+      parentName: Armature
+      position: {x: -0, y: 6.310889e-32, z: 0}
+      rotation: {x: 0.70710677, y: -0, z: -0, w: 0.7071068}
+      scale: {x: 0.9999998, y: 0.9999998, z: 0.9999998}
+    - name: Bone.001
+      parentName: Bone
+      position: {x: -0, y: 0.009999998, z: 1.4210854e-16}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: Bone.002
+      parentName: Bone.001
+      position: {x: -0, y: 0.0100734895, z: -1.4210854e-16}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 0.9999999, y: 0.9999999, z: 0.9999999}
+    - name: Bone.003
+      parentName: Bone.002
+      position: {x: -0, y: 0.007174637, z: 2.842171e-16}
+      rotation: {x: -0, y: -0, z: -0, w: 1}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000001}
+    - name: Bone.003_end
+      parentName: Bone.003
+      position: {x: -0, y: 0.017914858, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: bahu.L
+      parentName: Bone.002
+      position: {x: -0, y: 0.007174637, z: 2.842171e-16}
+      rotation: {x: -0.00000044703478, y: 0.0000002980232, z: 0.8432879, w: 0.53746206}
+      scale: {x: 1.0000005, y: 1.0000005, z: 1.0000001}
+    - name: lengan.L
+      parentName: bahu.L
+      position: {x: 0.0000000011920913, y: 0.015446084, z: 2.4158453e-15}
+      rotation: {x: -0.00000008421304, y: -0.0000005345561, z: -0.06376302, w: 0.9979651}
+      scale: {x: 1.0000013, y: 1.000001, z: 0.9999999}
+    - name: tangan.L
+      parentName: lengan.L
+      position: {x: -1.3322676e-17, y: 0.010519932, z: -1.4210854e-16}
+      rotation: {x: 0.000000046707083, y: 0.000000048495473, z: -0.12441618, w: 0.9922302}
+      scale: {x: 1.0000017, y: 1.0000014, z: 1.0000001}
+    - name: tangan.L_end
+      parentName: tangan.L
+      position: {x: -0, y: 0.008058267, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: bahu.R
+      parentName: Bone.002
+      position: {x: -0, y: 0.007174637, z: 2.842171e-16}
+      rotation: {x: -0.00000044703478, y: -0.0000002980232, z: -0.8432879, w: 0.53746206}
+      scale: {x: 1.0000005, y: 1.0000005, z: 1.0000001}
+    - name: lengan.R
+      parentName: bahu.R
+      position: {x: -0.0000000011920913, y: 0.015446084, z: 2.4158453e-15}
+      rotation: {x: 0.00000008421304, y: -0.0000005345561, z: -0.06376302, w: -0.9979651}
+      scale: {x: 1.0000019, y: 1.0000019, z: 0.9999999}
+    - name: tangan.R
+      parentName: lengan.R
+      position: {x: -5.9604643e-10, y: 0.01051993, z: 1.7763568e-17}
+      rotation: {x: 0.000000009703725, y: 0.000000052385978, z: 0.12441615, w: 0.9922302}
+      scale: {x: 1.0000008, y: 1.0000007, z: 1.0000001}
+    - name: tangan.R_end
+      parentName: tangan.R
+      position: {x: -0, y: 0.008058267, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pinggul.L
+      parentName: Bone
+      position: {x: -5.293956e-25, y: 4.4408924e-18, z: -5.296263e-25}
+      rotation: {x: -0.46946067, y: 0.5287785, z: 0.46946073, w: 0.5287785}
+      scale: {x: 1.0000001, y: 1.0000001, z: 1.0000004}
+    - name: kaki.L
+      parentName: pinggul.L
+      position: {x: 4.8849813e-17, y: 0.009546402, z: -2.8973324e-17}
+      rotation: {x: 0.70583767, y: 0.0000000018626449, z: 0.000000029802319, w: -0.7083737}
+      scale: {x: 1.0000017, y: 1.0000023, z: 1.0000014}
+    - name: kaki.L_end
+      parentName: kaki.L
+      position: {x: -0, y: 0.015683929, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pinggul.R
+      parentName: Bone
+      position: {x: 4.9630834e-25, y: 4.440892e-18, z: -5.296262e-25}
+      rotation: {x: -0.46946067, y: -0.5287784, z: -0.4694607, w: 0.5287785}
+      scale: {x: 1.0000004, y: 1.0000001, z: 1.0000002}
+    - name: kaki.R
+      parentName: pinggul.R
+      position: {x: -4.2188474e-17, y: 0.009546401, z: -2.8834547e-17}
+      rotation: {x: 0.7058376, y: -0.000000027939674, z: 0.00000006146728, w: -0.7083737}
+      scale: {x: 1.0000005, y: 1.0000012, z: 1.0000007}
+    - name: kaki.R_end
+      parentName: kaki.R
+      position: {x: -0, y: 0.015683929, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Circle
+      parentName: stumble idle (2)(Clone)
+      position: {x: 0.08674087, y: 1.5603836, z: -0.0000000048600475}
+      rotation: {x: -0.00000013767878, y: 0.7071069, z: 0.70710665, w: 0.00000013767877}
+      scale: {x: 67.897446, y: 67.897446, z: 67.897446}
+    - name: Circle.002
+      parentName: stumble idle (2)(Clone)
+      position: {x: -0.40550646, y: 1.4323378, z: 0.00000006789739}
+      rotation: {x: -0.6940489, y: 0.13526379, z: -0.13526376, w: 0.6940487}
+      scale: {x: -36.676655, y: -36.67665, z: -36.676655}
+    - name: Circle.003
+      parentName: stumble idle (2)(Clone)
+      position: {x: 0.5565742, y: 1.4323378, z: 0.00000006789739}
+      rotation: {x: 0.69404876, y: 0.13526373, z: 0.13526374, w: 0.6940488}
+      scale: {x: 36.676655, y: 36.67665, z: 36.676655}
+    - name: Stumble_Round_Head
+      parentName: stumble idle (2)(Clone)
+      position: {x: 0.08451429, y: 3.5410433, z: -0.00000026860084}
+      rotation: {x: -0.7071069, y: 0, z: 0, w: 0.7071067}
+      scale: {x: 70.230194, y: 70.230194, z: 70.230194}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

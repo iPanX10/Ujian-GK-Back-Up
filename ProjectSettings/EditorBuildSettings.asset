@@ -6,15 +6,36 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/MainMenu.unity
+    path: Assets/Scene MenuMenu/MainMenu.unity
     guid: 6fa45313cbcac17419d86240d53f9615
   - enabled: 1
-    path: Assets/Scenes/GamePlay.unity
+    path: Assets/Scene MenuMenu/LevelMenu.unity
+    guid: 9cdfb69af247c04459465453d7858278
+  - enabled: 1
+    path: Assets/Scenes Char1/GamePlay.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   - enabled: 1
-    path: Assets/Scenes/GamePlay2.unity
+    path: Assets/Scenes Char1/GamePlay2.unity
     guid: 5f71a9bdd102f944a8274653f101e3d6
   - enabled: 1
-    path: Assets/Scenes/GamePlay 3.unity
+    path: Assets/Scenes Char1/GamePlay 3.unity
     guid: 700fd74749a2df04aa224b3ce674de52
+  - enabled: 1
+    path: Assets/Scene MenuMenu/ScoreMenu.unity
+    guid: 8ada39c99c8f8d542a6163bfb0acedbb
+  - enabled: 1
+    path: Assets/Scene Char 2/GamePlay Char2.unity
+    guid: 59aa4c3643a8bfb458a7d9f0bd604a3c
+  - enabled: 1
+    path: Assets/Scene Char 2/GamePlay 3 Char2.unity
+    guid: 83a889c9cc36f8a4e8340aa738ea5315
+  - enabled: 1
+    path: Assets/Scene Char 2/GamePlay 2 Char2.unity
+    guid: 63a524232c27b0b4f96da5f3a100d08c
+  - enabled: 1
+    path: Assets/Scene MenuMenu/ScoreMenu 2.unity
+    guid: 4d235c7e5f7bed14cbaa91f02b631660
+  - enabled: 1
+    path: Assets/Scene MenuMenu/ScoreMenu 3.unity
+    guid: 8f91b473ac2b2b34ebf25e97c086f6c3
   m_configObjects: {}

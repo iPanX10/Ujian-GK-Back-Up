@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    // [Tambahan] lepas kunci kursor dari CameraMovement setiap MainMenu dibuka
+    
     void Start()
     {
         Cursor.lockState = CursorLockMode.None;
@@ -17,6 +17,12 @@ public class MainMenu : MonoBehaviour
         SceneManager.LoadScene("GamePlay");
     }
 
+    public void LevelSelect()
+    {
+        SceneManager.LoadScene("LevelMenu");
+    }
+    
+    
     public void QuitGame()
     {
         Application.Quit();
