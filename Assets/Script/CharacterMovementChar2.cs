@@ -23,6 +23,17 @@ public class CharacterMovementChar2 : MonoBehaviour
     public Transform startPoint;          // Empty object di garis start (kosongkan = pakai posisi awal karakter)
     public float fallLimitY = -10f;       // di bawah titik terendah arena
 
+    [Header("Ikuti bidang miring")]
+    public bool ikutiBidangMiring = true;
+    public float kecepatanMiring = 8f;     // seberapa cepat badan menyesuaikan kemiringan
+    public float sudutMiringMaks = 40f;    // batas miring badan (derajat)
+
+    private float yaw;                                  // arah hadap karakter (putar kiri-kanan)
+    private Quaternion miring = Quaternion.identity;    // kemiringan badan mengikuti bidang
+    private readonly RaycastHit[] rayHits = new RaycastHit[8];
+    private Vector3 extentsAwal;                        // ukuran collider saat tegak (untuk ground check)
+    private float pusatAwalY;
+
     private bool isGrounded = false;
     private bool isKnockedBack = false;   // true selama terpental, sampai karakter mendarat lagi
     private float knockbackTimer = 0f; // Jeda kontrol saat terpental
@@ -40,6 +51,16 @@ public class CharacterMovementChar2 : MonoBehaviour
         col = GetComponent<Collider>();
         animator = GetComponent<Animator>();
 
+        // Pengaman: kalau kamera belum diisi di Inspector, pakai kamera utama
+        if (playerCamera == null) playerCamera = Camera.main;
+
+        // Ukuran collider saat tegak, dipakai ground check supaya stabil walau badan miring
+        Bounds awal = col.bounds;
+        extentsAwal = awal.extents;
+        pusatAwalY = awal.center.y - transform.position.y;
+        yaw = transform.eulerAngles.y;
+        TimeScore.jumlahJatuh = 0;   // hitung jatuh mulai dari nol di setiap map
+
         if (startPoint != null)
         {
             spawnPosition = startPoint.position;
@@ -55,6 +76,8 @@ public class CharacterMovementChar2 : MonoBehaviour
     // Input dibaca di Update supaya tidak ada tombol yang kelewat
     void Update()
     {
+        if (Time.timeScale == 0f) return;   // sedang jeda (pause menu)
+
         if (Input.GetKeyDown(KeyCode.Space))
             jumpBufferCounter = jumpBufferTime;
         else
@@ -62,7 +85,10 @@ public class CharacterMovementChar2 : MonoBehaviour
 
         // Jatuh dari arena -> balik ke garis start
         if (transform.position.y < fallLimitY)
+        {
+            TimeScore.jumlahJatuh++;
             Respawn();
+        }
     }
 
     void FixedUpdate()
@@ -82,7 +108,14 @@ public class CharacterMovementChar2 : MonoBehaviour
                 animator.SetBool("isMoving", false);
                 animator.SetBool("isGround", isGrounded);
             }
+            TerapkanRotasi(false);
             return;
+        }
+
+        if (playerCamera == null)
+        {
+            playerCamera = Camera.main;
+            if (playerCamera == null) return;
         }
 
         // Ambil input
@@ -126,9 +159,10 @@ public class CharacterMovementChar2 : MonoBehaviour
         // Rotasi karakter menghadap arah gerak (hanya jika bergerak)
         if (moveDirection.magnitude > 0.1f)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
-            rb.MoveRotation(Quaternion.Slerp(rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime));
+            float targetYaw = Quaternion.LookRotation(moveDirection).eulerAngles.y;
+            yaw = Mathf.LerpAngle(yaw, targetYaw, rotationSpeed * Time.fixedDeltaTime);
         }
+        TerapkanRotasi(isGrounded);   // hadap + miring mengikuti bidang
 
         // Lompat: langsung jalan begitu tombol ditekan (buffer + coyote time)
         if (jumpBufferCounter > 0f && coyoteCounter > 0f)
@@ -136,6 +170,7 @@ public class CharacterMovementChar2 : MonoBehaviour
             rb.velocity = new Vector3(rb.velocity.x, 0f, rb.velocity.z);
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             if (animator != null) animator.SetTrigger("jumpTrigger");
+            AudioManager.Lompat();
             jumpBufferCounter = 0f;
             coyoteCounter = 0f;
             isGrounded = false;
@@ -158,12 +193,13 @@ public class CharacterMovementChar2 : MonoBehaviour
         // Sedang naik = belum dianggap menapak
         if (rb.velocity.y > 0.1f) return false;
 
-        Bounds b = col.bounds;
-        float radius = Mathf.Min(b.extents.x, b.extents.z) * 0.9f;
-        float distance = b.extents.y - radius + groundCheckDistance;
+        // Pakai ukuran saat tegak, bukan col.bounds (bounds membesar kalau badan miring)
+        Vector3 pusat = transform.position + new Vector3(0f, pusatAwalY, 0f);
+        float radius = Mathf.Min(extentsAwal.x, extentsAwal.z) * 0.9f;
+        float distance = extentsAwal.y - radius + groundCheckDistance;
 
         int count = Physics.SphereCastNonAlloc(
-            b.center, radius, Vector3.down, groundHits, distance,
+            pusat, radius, Vector3.down, groundHits, distance,
             ~0, QueryTriggerInteraction.Ignore);
 
         for (int i = 0; i < count; i++)
@@ -177,6 +213,45 @@ public class CharacterMovementChar2 : MonoBehaviour
         return false;
     }
 
+    // Menggabungkan arah hadap (yaw) dengan kemiringan badan mengikuti permukaan yang diinjak
+    void TerapkanRotasi(bool menapak)
+    {
+        Quaternion tujuan = Quaternion.identity;
+
+        if (ikutiBidangMiring && menapak)
+        {
+            Vector3 n = AmbilNormalTanah();
+            float sudut = Vector3.Angle(Vector3.up, n);
+            if (sudut > sudutMiringMaks)
+                n = Vector3.Slerp(Vector3.up, n, sudutMiringMaks / sudut);
+            tujuan = Quaternion.FromToRotation(Vector3.up, n);
+        }
+
+        // Halus, supaya tidak "patah" saat pindah dari bidang miring ke datar
+        miring = Quaternion.Slerp(miring, tujuan, kecepatanMiring * Time.fixedDeltaTime);
+        rb.MoveRotation(miring * Quaternion.Euler(0f, yaw, 0f));
+    }
+
+    // Arah tegak lurus permukaan tepat di bawah karakter
+    Vector3 AmbilNormalTanah()
+    {
+        Vector3 asal = transform.position + Vector3.up * 0.5f;
+        int jumlah = Physics.RaycastNonAlloc(asal, Vector3.down, rayHits, 2f, ~0, QueryTriggerInteraction.Ignore);
+
+        float terdekat = float.MaxValue;
+        Vector3 normal = Vector3.up;
+        for (int i = 0; i < jumlah; i++)
+        {
+            if (rayHits[i].collider.attachedRigidbody == rb) continue;   // abaikan badan sendiri
+            if (rayHits[i].distance < terdekat)
+            {
+                terdekat = rayHits[i].distance;
+                normal = rayHits[i].normal;
+            }
+        }
+        return normal;
+    }
+
     void Respawn()
     {
         rb.velocity = Vector3.zero;
@@ -184,6 +259,8 @@ public class CharacterMovementChar2 : MonoBehaviour
         rb.position = spawnPosition;
         rb.rotation = spawnRotation;
         transform.SetPositionAndRotation(spawnPosition, spawnRotation);
+        yaw = spawnRotation.eulerAngles.y;
+        miring = Quaternion.identity;
 
         knockbackTimer = 0f;
         isKnockedBack = false;
@@ -205,6 +282,7 @@ public class CharacterMovementChar2 : MonoBehaviour
         if (other.gameObject.CompareTag("Crown"))
         {
             Destroy(other.gameObject);
+            AudioManager.Menang();
 
             // Catat map yang baru selesai (dipakai tombol Retry dan NEXT di ScoreMenu)
             string sceneSekarang = SceneManager.GetActiveScene().name;
@@ -213,7 +291,7 @@ public class CharacterMovementChar2 : MonoBehaviour
             // Simpan waktu map ini
             TimeScore ts = FindObjectOfType<TimeScore>();
             if (ts != null) ts.Selesai();
-            else TimeScore.waktuAkhir = 0;   // map ini belum punya timer
+            else TimeScore.TanpaWaktu();     // map ini belum punya timer
 
             // Setiap map punya scene skor sendiri
             string sceneSkor = "ScoreMenu";   // map 1
@@ -232,6 +310,7 @@ public class CharacterMovementChar2 : MonoBehaviour
 
     void Terpental(Vector3 titikBenturan)
     {
+        AudioManager.Pantul();
         // Arah dorongan menjauh dari titik bilah yang menyentuh karakter
         Vector3 arahPantul = (transform.position - titikBenturan).normalized;
         arahPantul.y = 0.4f; // Sedikit ke atas supaya tidak tersangkut lantai

@@ -17,6 +17,12 @@ public static class PilihKarakter
         }
     }
 
+    // Nama yang tampil di UI (ganti di sini kalau mau nama lain)
+    public static string Nama(int nomor)
+    {
+        return nomor == 2 ? "KARAKTER 2" : "KARAKTER 1";
+    }
+
     // map = 1, 2, atau 3
     public static string NamaScene(int map)
     {

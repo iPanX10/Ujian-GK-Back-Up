@@ -1,25 +1,63 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    [Header("Tombol Pilih Karakter")]
-    [Tooltip("Centang agar tombol dan panel pilih karakter dibuat otomatis lewat script")]
+    [Header("Pilih Karakter")]
+    [Tooltip("Matikan kalau tidak mau tombol pilih karakter otomatis")]
     public bool buatTombolOtomatis = true;
 
+    [Tooltip("Terisi otomatis di Editor (lalu simpan scene dengan Ctrl+S). Kalau kosong, seret prefab karakter ke sini.")]
+    public GameObject prefabKarakter1;
+    public GameObject prefabKarakter2;
+
+    [Header("Opsional: pakai gambar PNG biasa sebagai pengganti preview 3D")]
+    public Sprite gambarKarakter1;
+    public Sprite gambarKarakter2;
+
+    // indeks 1 dan 2 dipakai (0 diabaikan)
+    readonly PreviewKarakter[] preview = new PreviewKarakter[3];
+    readonly Outline[] garis = new Outline[3];
+    readonly Image[] latarKartu = new Image[3];
+    readonly Text[] namaKartu = new Text[3];
+
     GameObject panel;
-    Text teksTombolBuka;
-    Text teksTerpilih;
+    RawImage miniRaw;
+    Image miniGambar;
+    Text miniNama;
+
+    static readonly Color Emas = new Color(1f, 0.82f, 0.2f, 1f);
+    static readonly Color Biru = new Color(0.15f, 0.4f, 0.95f, 1f);
+    static readonly Color KartuGelap = new Color(0.14f, 0.17f, 0.27f, 1f);
+    static readonly Color KartuAktif = new Color(0.2f, 0.26f, 0.42f, 1f);
+
+#if UNITY_EDITOR
+    // Di Editor, prefab karakter diisi otomatis supaya tidak perlu drag manual
+    void OnValidate()
+    {
+        bool berubah = false;
+        if (prefabKarakter1 == null)
+        {
+            prefabKarakter1 = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Idle.prefab");
+            berubah |= prefabKarakter1 != null;
+        }
+        if (prefabKarakter2 == null)
+        {
+            prefabKarakter2 = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/stumble idle (2).prefab");
+            berubah |= prefabKarakter2 != null;
+        }
+        if (berubah) UnityEditor.EditorUtility.SetDirty(this);
+    }
+#endif
 
     void Start()
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        Time.timeScale = 1f;
 
-        if (buatTombolOtomatis) BuatUIPilihKarakter();
-        PerbaruiTeks();
+        if (buatTombolOtomatis) BuatUI();
     }
 
     // Tombol Play -> map 1 sesuai karakter yang dipilih
@@ -39,7 +77,7 @@ public class MainMenu : MonoBehaviour
     }
 
     // ---------- Pilih karakter ----------
-    // Dibuat public supaya bisa juga dipasang manual di OnClick tombol lewat Inspector
+    // Public supaya bisa juga dipasang manual di OnClick tombol lewat Inspector
     public void BukaPilihKarakter()  { if (panel != null) panel.SetActive(true); }
     public void TutupPilihKarakter() { if (panel != null) panel.SetActive(false); }
     public void PilihKarakter1()     { Pilih(1); }
@@ -48,97 +86,154 @@ public class MainMenu : MonoBehaviour
     void Pilih(int nomor)
     {
         PilihKarakter.Terpilih = nomor;
-        PerbaruiTeks();
+        PerbaruiUI();
     }
 
-    void PerbaruiTeks()
-    {
-        string teks = "Karakter " + PilihKarakter.Terpilih;
-        if (teksTombolBuka != null) teksTombolBuka.text = "PILIH KARAKTER (" + teks + ")";
-        if (teksTerpilih != null) teksTerpilih.text = "Dipilih: " + teks;
-    }
+    GameObject PrefabSlot(int slot) { return slot == 1 ? prefabKarakter1 : prefabKarakter2; }
+    Sprite GambarSlot(int slot)     { return slot == 1 ? gambarKarakter1 : gambarKarakter2; }
 
     // ---------- UI otomatis ----------
-    void BuatUIPilihKarakter()
+    void BuatUI()
     {
-        Canvas canvas = FindObjectOfType<Canvas>();
-        if (canvas == null)
+        UIBantu.PastikanEventSystem();
+        Canvas canvas = UIBantu.BuatCanvas("CanvasPilihKarakter", 50);
+        Transform root = canvas.transform;
+
+        for (int s = 1; s <= 2; s++)
         {
-            GameObject c = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            canvas = c.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            if (GambarSlot(s) == null && PrefabSlot(s) != null)
+                preview[s] = PreviewKarakter.Buat(PrefabSlot(s), s);
         }
-        Transform induk = canvas.transform;
 
-        // Tombol pembuka di pojok kiri bawah
-        BuatTombol(induk, "TombolPilihKarakter", "PILIH KARAKTER",
-            new Vector2(0f, 0f), new Vector2(20f, 20f), new Vector2(340f, 60f), BukaPilihKarakter, out teksTombolBuka);
+        BuatKartuMini(root);
+        BuatPanel(root);
+        PerbaruiUI();
+    }
 
-        // Panel di tengah layar
-        panel = new GameObject("PanelPilihKarakter", typeof(RectTransform), typeof(Image));
-        panel.transform.SetParent(induk, false);
-        RectTransform rp = panel.GetComponent<RectTransform>();
-        rp.anchorMin = rp.anchorMax = rp.pivot = new Vector2(0.5f, 0.5f);
-        rp.sizeDelta = new Vector2(460f, 380f);
-        panel.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.85f);
+    // Kartu kecil di pojok kiri bawah: gambar karakter terpilih, klik untuk mengganti
+    void BuatKartuMini(Transform root)
+    {
+        Image kartu = UIBantu.Panel(root, "KartuKarakter", new Vector2(0.02f, 0.03f), new Vector2(0.17f, 0.34f),
+            new Color(0f, 0f, 0f, 0.6f));
 
-        Text judul;
-        BuatLabel(panel.transform, "PILIH KARAKTER", new Vector2(0f, 150f), 34, out judul);
-        BuatLabel(panel.transform, "", new Vector2(0f, 95f), 26, out teksTerpilih);
+        Button b = kartu.gameObject.AddComponent<Button>();
+        b.targetGraphic = kartu;
+        b.onClick.AddListener(BukaPilihKarakter);
+        AudioManager.PasangKlik(b);
 
-        Text dummy;
-        BuatTombol(panel.transform, "Karakter1", "KARAKTER 1", new Vector2(0.5f, 0.5f), new Vector2(0f, 35f), new Vector2(300f, 60f), PilihKarakter1, out dummy);
-        BuatTombol(panel.transform, "Karakter2", "KARAKTER 2", new Vector2(0.5f, 0.5f), new Vector2(0f, -40f), new Vector2(300f, 60f), PilihKarakter2, out dummy);
-        BuatTombol(panel.transform, "Tutup", "OK", new Vector2(0.5f, 0.5f), new Vector2(0f, -130f), new Vector2(200f, 55f), TutupPilihKarakter, out dummy);
+        Outline o = kartu.gameObject.AddComponent<Outline>();
+        o.effectColor = Emas;
+        o.effectDistance = new Vector2(3f, -3f);
+
+        Vector2 aMin = new Vector2(0.08f, 0.30f);
+        Vector2 aMax = new Vector2(0.92f, 0.97f);
+
+        RectTransform r1 = UIBantu.Kotak(kartu.transform, "Gambar3D", aMin, aMax);
+        miniRaw = r1.gameObject.AddComponent<RawImage>();
+        miniRaw.raycastTarget = false;
+
+        RectTransform r2 = UIBantu.Kotak(kartu.transform, "GambarSprite", aMin, aMax);
+        miniGambar = r2.gameObject.AddComponent<Image>();
+        miniGambar.preserveAspect = true;
+        miniGambar.raycastTarget = false;
+
+        miniNama = UIBantu.Label(kartu.transform, "", new Vector2(0f, 0.15f), new Vector2(1f, 0.30f), 34, Color.white);
+        UIBantu.Label(kartu.transform, "GANTI KARAKTER", new Vector2(0f, 0.02f), new Vector2(1f, 0.14f), 26, Emas);
+    }
+
+    // Layar pilihan: dua kartu karakter berdampingan
+    void BuatPanel(Transform root)
+    {
+        // Latar gelap seluruh layar (juga menahan klik ke tombol menu di belakangnya)
+        Image gelap = UIBantu.Panel(root, "PanelPilihKarakter", Vector2.zero, Vector2.one, new Color(0f, 0f, 0f, 0.75f));
+        panel = gelap.gameObject;
+
+        Image jendela = UIBantu.Panel(panel.transform, "Jendela", new Vector2(0.14f, 0.08f), new Vector2(0.86f, 0.92f),
+            new Color(0.07f, 0.09f, 0.16f, 0.97f));
+
+        UIBantu.Label(jendela.transform, "PILIH KARAKTER", new Vector2(0f, 0.86f), new Vector2(1f, 0.98f), 70, Color.white);
+
+        BuatKartuPilihan(jendela.transform, 1, new Vector2(0.05f, 0.20f), new Vector2(0.48f, 0.84f));
+        BuatKartuPilihan(jendela.transform, 2, new Vector2(0.52f, 0.20f), new Vector2(0.95f, 0.84f));
+
+        UIBantu.Tombol(jendela.transform, "OK", new Vector2(0.38f, 0.04f), new Vector2(0.62f, 0.15f), TutupPilihKarakter, Biru);
 
         panel.SetActive(false);
     }
 
-    static Font CariFont()
+    void BuatKartuPilihan(Transform induk, int slot, Vector2 aMin, Vector2 aMax)
     {
-        return Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        Image kartu = UIBantu.Panel(induk, "Kartu " + slot, aMin, aMax, KartuGelap);
+        latarKartu[slot] = kartu;
+
+        Button b = kartu.gameObject.AddComponent<Button>();
+        b.targetGraphic = kartu;
+        int nomor = slot;
+        b.onClick.AddListener(() => Pilih(nomor));
+        AudioManager.PasangKlik(b);
+
+        Outline o = kartu.gameObject.AddComponent<Outline>();
+        o.effectColor = Emas;
+        o.effectDistance = new Vector2(6f, -6f);
+        garis[slot] = o;
+
+        RectTransform area = UIBantu.Kotak(kartu.transform, "Gambar", new Vector2(0.08f, 0.24f), new Vector2(0.92f, 0.97f));
+        Sprite sp = GambarSlot(slot);
+        if (sp != null)
+        {
+            Image im = area.gameObject.AddComponent<Image>();
+            im.sprite = sp;
+            im.preserveAspect = true;
+            im.raycastTarget = false;
+        }
+        else
+        {
+            RawImage ri = area.gameObject.AddComponent<RawImage>();
+            ri.raycastTarget = false;
+            if (preview[slot] != null) ri.texture = preview[slot].hasil;
+            else ri.color = new Color(0.3f, 0.3f, 0.3f, 1f);   // tidak ada gambar maupun prefab
+        }
+
+        namaKartu[slot] = UIBantu.Label(kartu.transform, "", new Vector2(0f, 0.02f), new Vector2(1f, 0.22f), 46, Color.white);
     }
 
-    Button BuatTombol(Transform induk, string nama, string teks, Vector2 anchor, Vector2 posisi, Vector2 ukuran,
-                      UnityAction aksi, out Text teksObjek)
+    void PerbaruiUI()
     {
-        GameObject go = new GameObject(nama, typeof(RectTransform), typeof(Image), typeof(Button));
-        go.transform.SetParent(induk, false);
+        int dipilih = PilihKarakter.Terpilih;
 
-        RectTransform rt = go.GetComponent<RectTransform>();
-        rt.anchorMin = rt.anchorMax = anchor;
-        rt.pivot = (anchor.x == 0f) ? new Vector2(0f, 0f) : new Vector2(0.5f, 0.5f);
-        rt.anchoredPosition = posisi;
-        rt.sizeDelta = ukuran;
+        for (int s = 1; s <= 2; s++)
+        {
+            bool aktif = (s == dipilih);
+            if (garis[s] != null) garis[s].enabled = aktif;
+            if (latarKartu[s] != null) latarKartu[s].color = aktif ? KartuAktif : KartuGelap;
+            if (namaKartu[s] != null)
+            {
+                namaKartu[s].text = aktif ? PilihKarakter.Nama(s) + " - DIPILIH" : PilihKarakter.Nama(s);
+                namaKartu[s].color = aktif ? Emas : Color.white;
+            }
+        }
 
-        go.GetComponent<Image>().color = new Color(0.15f, 0.4f, 0.95f, 1f);
-        Button b = go.GetComponent<Button>();
-        b.onClick.AddListener(aksi);
+        if (miniNama != null) miniNama.text = PilihKarakter.Nama(dipilih);
 
-        BuatLabel(go.transform, teks, Vector2.zero, 24, out teksObjek);
-        RectTransform rl = teksObjek.GetComponent<RectTransform>();
-        rl.anchorMin = Vector2.zero;
-        rl.anchorMax = Vector2.one;
-        rl.offsetMin = rl.offsetMax = Vector2.zero;
-        return b;
-    }
-
-    void BuatLabel(Transform induk, string teks, Vector2 posisi, int ukuranFont, out Text hasil)
-    {
-        GameObject go = new GameObject("Teks", typeof(RectTransform), typeof(Text));
-        go.transform.SetParent(induk, false);
-
-        RectTransform rt = go.GetComponent<RectTransform>();
-        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.anchoredPosition = posisi;
-        rt.sizeDelta = new Vector2(420f, 50f);
-
-        hasil = go.GetComponent<Text>();
-        hasil.text = teks;
-        hasil.font = CariFont();
-        hasil.fontSize = ukuranFont;
-        hasil.alignment = TextAnchor.MiddleCenter;
-        hasil.color = Color.white;
-        hasil.raycastTarget = false;
+        Sprite sp = GambarSlot(dipilih);
+        if (miniGambar != null)
+        {
+            miniGambar.sprite = sp;
+            miniGambar.enabled = sp != null;
+        }
+        if (miniRaw != null)
+        {
+            miniRaw.enabled = sp == null;
+            if (preview[dipilih] != null)
+            {
+                miniRaw.texture = preview[dipilih].hasil;
+                miniRaw.color = Color.white;
+            }
+            else
+            {
+                miniRaw.texture = null;
+                miniRaw.color = new Color(0.3f, 0.3f, 0.3f, 1f);
+            }
+        }
     }
 }

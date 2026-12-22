@@ -80,20 +80,4 @@ public static class UIBantu
         AudioManager.PasangKlik(b);
         return b;
     }
-
-    public static Slider BuatSlider(Transform induk, string nama, Vector2 aMin, Vector2 aMax, float nilaiAwal, UnityAction<float> aksi)
-    {
-        Image bg = Panel(induk, "Slider " + nama, aMin, aMax, new Color(0.2f, 0.2f, 0.2f, 0.9f));
-        Slider s = bg.gameObject.AddComponent<Slider>();
-
-        Image fillArea = Panel(bg.transform, "Fill Area", Vector2.zero, Vector2.one, Color.clear);
-        Image fill = Panel(fillArea.transform, "Fill", Vector2.zero, Vector2.one, new Color(0.2f, 0.7f, 1f, 1f));
-        s.fillRect = fill.rectTransform;
-
-        s.minValue = 0f;
-        s.maxValue = 1f;
-        s.value = nilaiAwal;
-        s.onValueChanged.AddListener(aksi);
-        return s;
-    }
 }

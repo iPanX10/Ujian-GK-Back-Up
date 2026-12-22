@@ -605,6 +605,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b60e9601f746728468b280390da2c3b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  buatTombolOtomatis: 1
+  prefabKarakter1: {fileID: 1563890191308297324, guid: bcd1a09d1bf6b6e40bae27df96ee1609, type: 3}
+  prefabKarakter2: {fileID: 8364129277029804830, guid: 59d393d520d11e14997a6580e81a7c64, type: 3}
+  gambarKarakter1: {fileID: 0}
+  gambarKarakter2: {fileID: 0}
 --- !u!1001 &4688573880986033481
 PrefabInstance:
   m_ObjectHideFlags: 0
