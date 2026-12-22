@@ -15,7 +15,6 @@ public class ScoreMenu : MonoBehaviour
 
     [Header("Nama scene")]
     public string sceneMenuLevel = "LevelMenu";
-    public string sceneMenuLevelChar2 = "LevelMenuChar2";
     public string sceneMainMenu = "MainMenu";
 
     void Start()
@@ -74,14 +73,18 @@ public class ScoreMenu : MonoBehaviour
     // Tombol OK / NEXT -> lanjut ke map berikutnya (mengenali set biasa dan set Char2)
     public void NextMap()
     {
+        // Urutan map: 1 -> 2 -> 3 -> MainMenu, scene-nya mengikuti karakter yang dipilih
         string berikutnya;
         switch (TimeScore.levelSelesai)
         {
-            case "GamePlay":         berikutnya = "GamePlay2";         break;
-            case "GamePlay2":        berikutnya = "GamePlay 3";        break;
-            case "GamePlay Char2":   berikutnya = "GamePlay 2 Char2"; break;
-            case "GamePlay 2 Char2": berikutnya = "GamePlay 3 Char2"; break;
-            default:                 berikutnya = sceneMainMenu;       break;  // map terakhir
+            case "GamePlay":
+            case "GamePlay Char2":
+                berikutnya = PilihKarakter.NamaScene(2); break;
+            case "GamePlay2":
+            case "GamePlay 2 Char2":
+                berikutnya = PilihKarakter.NamaScene(3); break;
+            default:
+                berikutnya = sceneMainMenu; break;   // map terakhir
         }
         SceneManager.LoadScene(berikutnya);
     }
@@ -89,8 +92,7 @@ public class ScoreMenu : MonoBehaviour
     // Tombol level -> ke menu level
     public void KeMenuLevel()
     {
-        bool char2 = !string.IsNullOrEmpty(TimeScore.levelSelesai) && TimeScore.levelSelesai.Contains("Char2");
-        SceneManager.LoadScene(char2 ? sceneMenuLevelChar2 : sceneMenuLevel);
+        SceneManager.LoadScene(sceneMenuLevel);
     }
 
     // Tombol retry -> ulangi map yang baru selesai
