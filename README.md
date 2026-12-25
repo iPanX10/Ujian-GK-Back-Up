@@ -43,20 +43,6 @@ Informatics · Universitas Gunadarma · 3IA13
 
 ---
 
-## 🔁 Game Flow
-
-```mermaid
-flowchart LR
-    A([Main Menu]) --> B[Pilih Karakter]
-    B --> A
-    A -->|Play| C[Map 1 · Easy]
-    A -->|Levels| L[Level Menu]
-    L --> C & D & E
-    C -->|👑 Skor| D[Map 2 · Normal]
-    D -->|👑 Skor| E[Map 3 · Nightmare]
-    E -->|👑 Skor| A
-```
-
 ## 🎮 About the Game
 
 **Stumbel Guysi** adalah game 3D bergenre *obstacle course* yang dikembangkan menggunakan **Unity 2022.3.62f3** sebagai project ujian praktikum mata kuliah Grafik Komputer.
@@ -344,14 +330,5 @@ Computer Graphics Practical Examination
 ---
 
 <div align="center">
-
-# 👑 STUMBEL GUYSI
-### BUILT WITH UNITY · POWERED BY C# · DESIGNED TO CHALLENGE
-
-*Survive the obstacles. Reach the finish. Claim the crown.*
-
-**⭐ Thank you for visiting this repository!**
-
+<img src="Images/footer.gif" alt="Thanks for playing - KemalRY76 & iPanX10" width="100%">
 </div>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:F59E0B,50:7C3AED,100:2563EB&height=120&section=footer" alt="" width="100%">
