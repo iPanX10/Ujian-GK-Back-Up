@@ -1,9 +1,8 @@
 <div align="center">
 
-# 👑 STUMBEL GUYSI
-### THE ULTIMATE 3D OBSTACLE COURSE
+<img src="Images/header.svg" alt="Stumbel Guysi - 3D Obstacle Course" width="100%">
 
-**Survive the obstacles. Reach the finish. Claim the crown.**
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=F59E0B&center=true&vCenter=true&width=600&lines=Survive+the+obstacles.;Reach+the+finish.;Claim+the+crown!;3+Maps+%7C+2+Characters+%7C+1+Crown" alt="Survive the obstacles. Reach the finish. Claim the crown.">
 
 <img src="Images/cover.png" alt="Stumbel Guysi Game Cover" width="100%">
 
@@ -35,6 +34,28 @@ Informatics · Universitas Gunadarma · 3IA13
 - [Development Team](#-development-team)
 
 ---
+
+<div align="center">
+
+[🎮 About](#-about-the-game) · [✨ Features](#-game-features) · [🗺️ Maps](#-game-maps) · [🎯 Controls](#-game-controls) · [🚀 Setup](#-installation--setup) · [👨‍💻 Team](#-development-team)
+
+</div>
+
+---
+
+## 🔁 Game Flow
+
+```mermaid
+flowchart LR
+    A([Main Menu]) --> B[Pilih Karakter]
+    B --> A
+    A -->|Play| C[Map 1 · Easy]
+    A -->|Levels| L[Level Menu]
+    L --> C & D & E
+    C -->|👑 Skor| D[Map 2 · Normal]
+    D -->|👑 Skor| E[Map 3 · Nightmare]
+    E -->|👑 Skor| A
+```
 
 ## 🎮 About the Game
 
@@ -133,6 +154,10 @@ Terdapat tiga map utama untuk masing-masing karakter.
 
 ## 📂 Project Structure
 
+<details>
+<summary><b>👉 Klik untuk melihat struktur folder</b></summary>
+<br>
+
 ```text
 Ujian-GK-Back-Up/
 │
@@ -155,9 +180,15 @@ Ujian-GK-Back-Up/
 └── README.md
 ```
 
+</details>
+
 ---
 
 ## 🧩 Main Scripts
+
+<details>
+<summary><b>👉 Klik untuk melihat daftar script</b></summary>
+<br>
 
 | Script | Responsibility |
 |:---|:---|
@@ -165,7 +196,7 @@ Ujian-GK-Back-Up/
 | `PilihKarakter.cs` | Menyimpan karakter terpilih dan menentukan scene berdasarkan karakter serta map. |
 | `LevelMenu.cs` | Mengatur pemilihan tingkat kesulitan Easy, Normal, dan Nightmare. |
 | `PreviewKarakter.cs` | Menampilkan preview model karakter 3D menggunakan Render Texture. |
-| `CharacterMovementChar2.cs` | Mengatur pergerakan, lompatan, deteksi lantai, respawn, dan jumlah jatuh karakter kedua. |
+| `CharacterMovementChar2.cs` | Mengatur pergerakan, lompatan, deteksi lantai, respawn, dan jumlah jatuh karakter. |
 | `CameraMovement.cs` | Mengatur kamera yang mengikuti karakter dan dapat diputar dengan mouse. |
 | `PauseMenu.cs` | Mengelola pause, resume, restart, pengaturan suara, dan navigasi ke Main Menu. |
 | `AudioManager.cs` | Mengelola musik dan sound effect selama permainan. |
@@ -180,6 +211,8 @@ Ujian-GK-Back-Up/
 | `RintanganMap3.cs` | Mengatur variasi rintangan pada map ketiga. |
 | `Trampolin.cs` | Mengatur komponen trampolin. |
 | `BidangPantul.cs` | Memberikan gaya pantulan ketika karakter menyentuh bidang pemantul. |
+
+</details>
 
 ---
 
@@ -243,6 +276,10 @@ git lfs pull
 
 ## ⚙️ Inspector Configuration
 
+<details>
+<summary><b>👉 Klik untuk melihat parameter Inspector</b></summary>
+<br>
+
 Beberapa parameter gameplay dapat disesuaikan melalui komponen pada GameObject karakter atau objek rintangan.
 
 | Parameter | Description |
@@ -258,9 +295,15 @@ Beberapa parameter gameplay dapat disesuaikan melalui komponen pada GameObject k
 
 Pastikan referensi GameObject, Collider, Rigidbody, Animator, dan komponen lain yang dibutuhkan sudah terpasang dengan benar pada Inspector.
 
+</details>
+
 ---
 
 ## 🔧 Troubleshooting
+
+<details>
+<summary><b>👉 Klik untuk melihat solusi masalah</b></summary>
+<br>
 
 ### Blender could not convert the .blend file to FBX
 
@@ -280,6 +323,8 @@ git lfs pull
 1. Pastikan proses clone dan Git LFS selesai tanpa error.
 2. Tunggu Unity menyelesaikan proses import.
 3. Periksa folder `Assets/` dan daftar scene pada Build Settings.
+
+</details>
 
 ---
 
@@ -308,3 +353,5 @@ Computer Graphics Practical Examination
 **⭐ Thank you for visiting this repository!**
 
 </div>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:F59E0B,50:7C3AED,100:2563EB&height=120&section=footer" alt="" width="100%">
